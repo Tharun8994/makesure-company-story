@@ -68,7 +68,7 @@ export function Header({ isLoading }: HeaderProps) {
             >
               <FileSearch className="hidden sm:block w-4 h-4" />
               <span className="sm:hidden">Dossier</span>
-              <span className="hidden sm:inline">Tarangini Story</span>
+              <span className="hidden sm:inline">Company Dossier</span>
             </NavLink>
 
             <NavLink

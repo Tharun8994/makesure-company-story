@@ -88,7 +88,9 @@ export function AuditSection({ anomalies, onInspectAnomaly, onJumpToLedgerIds }:
                       {a.category}
                     </span>
                     <span className="font-mono text-[11.5px] text-[#475569] break-words">
-                      {a.filingIds.length > 0 ? a.filingIds.slice(0, 6).join(', ') : 'Timeline gap'}
+                      {a.filingIds.length > 0
+                        ? `${a.filingIds.slice(0, 6).join(', ')}${a.filingIds.length > 6 ? ` +${a.filingIds.length - 6} more` : ''}`
+                        : 'Timeline gap'}
                     </span>
                   </div>
                   <h3 className="font-bold text-[15px] text-[#0F233C]">{a.title}</h3>

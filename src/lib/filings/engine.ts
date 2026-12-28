@@ -422,7 +422,7 @@ export function analyzeCompanyFilings(input: string | RawCompanyPayload | unknow
       severity: 'info',
       category: 'Date Format Normalization',
       title: 'Mixed date formats standardized to ISO',
-      filingIds: mixedRecs.map((r) => r.id),
+      filingIds: mixedRecs.slice(0, 25).map((r) => r.id),
       problem: `Detected ${Array.from(dateFormatsSeen).join(' and ')} date strings across filings (e.g. "${mixedRecs[0]?.filedRaw ?? ''}").`,
       handling: 'Parsed both YYYY-MM-DD and DD/MM/YYYY formats strictly before chronological sorting.',
       diff: mixedRecs[0]
@@ -900,20 +900,24 @@ export function analyzeCompanyFilings(input: string | RawCompanyPayload | unknow
   }
 
   if (lateAccounts.length > 0) {
+    const latePreview = lateAccounts
+      .slice(0, 4)
+      .map((l) => {
+        const covidHint =
+          l.fy === '2019-20' ? ' — likely reflects pandemic-era filing extensions into Dec 2020/Jan 2021' : '';
+        return `FY ${l.fy} (${l.acc.id}) was filed on ${formatDisplayDate(l.acc.filedIso)} (${l.daysAfterFy} days after fiscal close, vs usual late-Oct AOC-4 window${covidHint}).`;
+      })
+      .join(' ');
+    const lateSuffix = lateAccounts.length > 4 ? ` (+${lateAccounts.length - 4} more late filing(s)).` : '';
+
     anomalies.push({
       id: 'late-filings',
       severity: 'info',
       category: 'Delayed Filing',
-      title: `Delayed accounts filing (${lateAccounts.map((l) => `FY ${l.fy}`).join(', ')})`,
-      filingIds: lateAccounts.map((l) => l.acc.id),
+      title: `Delayed accounts filing (${lateAccounts.slice(0, 4).map((l) => `FY ${l.fy}`).join(', ')}${lateAccounts.length > 4 ? ` +${lateAccounts.length - 4}` : ''})`,
+      filingIds: lateAccounts.slice(0, 25).map((l) => l.acc.id),
       relatedFy: lateAccounts[0].fy,
-      problem: lateAccounts
-        .map((l) => {
-          const covidHint =
-            l.fy === '2019-20' ? ' — likely reflects pandemic-era filing extensions into Dec 2020/Jan 2021' : '';
-          return `FY ${l.fy} (${l.acc.id}) was filed on ${formatDisplayDate(l.acc.filedIso)} (${l.daysAfterFy} days after fiscal close, vs usual late-Oct AOC-4 window${covidHint}).`;
-        })
-        .join(' '),
+      problem: `${latePreview}${lateSuffix}`,
       handling: 'Highlighted filing delay alongside the year performance so reviewers see timing context.',
     });
   }

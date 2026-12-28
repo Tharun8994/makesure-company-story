@@ -637,3 +637,58 @@ Your local `git` (`Tharun8994`) is already authenticated, so we just need the pu
 Once the repo exists (and just tell me if you also want me to run a verbatim script to export our unedited session log into `ai-chats/` before pushing), I’ll initialize git, commit all project files cleanly, and push everything to GitHub!
 
 ---
+
+## Assistant (2026-12-28T05:41:46Z)
+
+Both your **public GitHub repository** and your **live Vercel deployment** are now created, pushed, and verified publicly accessible (HTTP `200`, no sign-in required):
+
+### Submission Links Ready
+1. **Live Page (Vercel):** https://makesure-company-story.vercel.app
+   - Verified public (`200`) across `/`, `/dossier`, and `/analyze`
+2. **Public GitHub Repository:** https://github.com/Tharun8994/makesure-company-story
+   - Visibility verified: `PUBLIC` (`main` branch, 35 files pushed cleanly)
+3. **AI Chats (`ai-chats/` folder in the repo):**
+   - I deterministically extracted our unedited Antigravity conversation directly from your raw session log into [antigravity-session.md](file:///c:/Users/bobbi/FILE%20SURE%20TAKE%20HOME%20PROJECT/ai-chats/antigravity-session.md) and pushed it with the repo.
+   - *Note:* If you used any additional AI chats (e.g., Claude.ai or ChatGPT) outside this conversation, export them as `.md` into `ai-chats/` and push them too (plus paste any share links into the form).
+
+---
+
+### Final Step Before Submitting on `https://careers.filesure.in/project/send`
+Record your **~5-minute (max 10 min) unscripted video** (screen + camera + voice, public/unlisted link on Loom, YouTube, or Google Drive) covering in your own words:
+- **What you built:** Walk through **MakeSure** (`/`), open **Tarangini’s story** (`/dossier`), toggle **Profit Margin %** & **Corrected vs. As Reported**, click an audit card to inspect raw JSON, and test **Analyze JSON** (`/analyze`).
+- **How the parts connect:** Raw JSON → `analyzeCompanyFilings()` in [engine.ts](file:///c:/Users/bobbi/FILE%20SURE%20TAKE%20HOME%20PROJECT/src/lib/filings/engine.ts) → normalized chart/timeline/audit UI.
+- **Decisions & AI steering:** How you steered the design away from monochrome/AI clichés into `MakeSure`, caught the `Profit Margin %` `0%` baseline bug, modal row squishing, `S1190` reverse lookup, and `0`-annual-return wording bug, and fixed them.
+
+Submit all 4 items before **Tuesday, 29 December at 11:59 pm IST**. Good luck—you have a super strong submission!
+
+---
+
+## User (2026-12-28T05:49:46Z)
+
+Now one last time, send the agents to cross-check whether the screenshot of the file suit take home project meets our project and we have all done and it is ready to submit.
+
+---
+
+## Assistant (2026-12-28T05:50:02Z)
+
+I’ve dispatched **3 independent cross-check agents** in parallel to verify every single requirement from your FileSure screenshots against our codebase, the public GitHub repository, the `ai-chats/` export, and the live Vercel deployment. I’ll share the full readiness verdict as soon as all three complete.
+
+---
+
+## Assistant (2026-12-28T05:51:10Z)
+
+1 of 3 cross-check audits (`Submission & Rubric Auditor`) has reported in—waiting on the other two (`Brief & Screenshot Auditor` and `Repo & Live Deploy Auditor`) to finish.
+
+---
+
+## Assistant (2026-12-28T05:51:23Z)
+
+2 of 3 cross-check audits (`Submission & Rubric Auditor` and `Repo & Live Deploy Auditor`) have reported in—waiting briefly on the final `Brief & Screenshot Auditor` so I can apply any final refresh and deliver the complete readiness checklist.
+
+---
+
+## Assistant (2026-12-28T05:52:19Z)
+
+I fixed all minor gaps found by the cross-check agents (`Company Dossier` header label, capped large-input ID arrays & `+N more` badges, `.gitignore` cleanup), confirmed **4/4 Vitest tests** and **`vite build`** pass, and started the production redeploy on Vercel. Waiting a few seconds for the deploy to finish before refreshing `ai-chats/` and pushing to GitHub.
+
+---
