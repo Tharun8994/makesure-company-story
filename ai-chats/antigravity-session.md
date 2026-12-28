@@ -692,3 +692,113 @@ I’ve dispatched **3 independent cross-check agents** in parallel to verify eve
 I fixed all minor gaps found by the cross-check agents (`Company Dossier` header label, capped large-input ID arrays & `+N more` badges, `.gitignore` cleanup), confirmed **4/4 Vitest tests** and **`vite build`** pass, and started the production redeploy on Vercel. Waiting a few seconds for the deploy to finish before refreshing `ai-chats/` and pushing to GitHub.
 
 ---
+
+## Assistant (2026-12-28T05:53:04Z)
+
+All **3 cross-check agents** audited your 8 FileSure screenshots against our codebase, public GitHub repository, `ai-chats/`, and live Vercel deployment. Every technical gap they flagged has been fixed, re-deployed, re-exported, and verified (`4/4` tests passing, `vite build` clean, `main` synced with `origin/main` at `be1db6a`, all URLs returning HTTP `200`).
+
+---
+
+### Final Line-by-Line Verification Against FileSure Screenshots
+
+| Screenshot Requirement | Status | Verified Evidence |
+|---|---|---|
+| **Year-by-year story** | **PASS** | `src/lib/filings/engine.ts` + `TimelineSection.tsx` + `GovernanceDebtStrip.tsx` + 3 story beats in `DossierPage.tsx` |
+| **Revenue & profit change** | **PASS** | Normalized `RevenueProfitChart.tsx` (`Revenue & Profit` + `Profit Margin %` modes, `Corrected` vs `As Reported` toggle, sparkline + margin KPIs) |
+| **All hidden data problems & handling** | **PASS** | Catches & explains `S1081` duplicate + `DD/MM/YYYY`, mixed units (`rupees`/`lakhs`/`crores`), `S1239` 100× unit error, `S1166`→`S1171` revision diff, `S1190`/`S1102` loan chronology, `FY 2020-21` missing Accounts/Return, missing Annual Returns, and `S1129` late filing, with clickable **Raw vs. Normalized** evidence modal |
+| **Works on phone & laptop** | **PASS** | Responsive header (`Home` / `Dossier` / `Analyze`), `no-scrollbar` jump nav, chart mobile swipe & readout bar, `@container` stacked ledger cards |
+| **Empty, wrong, and very long inputs** | **PASS** | `ErrorStateCard.tsx` (`empty`, `empty_filings`, `syntax_error`, `schema_error`), `Load 500+ Filings` preset, pagination, and capped anomaly ID lists (`+N more`) |
+| **Live page (open to anyone, no sign-in)** | **PASS** | https://makesure-company-story.vercel.app (HTTP `200` on `/`, `/dossier`, `/analyze`) |
+| **Public GitHub repository** | **PASS** | https://github.com/Tharun8994/makesure-company-story (`PUBLIC`, `main` synced at `be1db6a`) |
+| **Full unedited AI chats (`ai-chats/*.md`)** | **PASS** | [antigravity-session.md](file:///c:/Users/bobbi/FILE%20SURE%20TAKE%20HOME%20PROJECT/ai-chats/antigravity-session.md) (`69,706` bytes, verbatim export from `transcript_full.jsonl`, HTTP `200` at https://github.com/Tharun8994/makesure-company-story/blob/main/ai-chats/antigravity-session.md) |
+
+---
+
+### What You Need to Fill on `https://careers.filesure.in/project/send`
+*(Remember: you can click **Send my project** only once, deadline **Tuesday, 29 December at 11:59 pm IST**.)*
+
+1. **Live page:** `https://makesure-company-story.vercel.app`
+2. **GitHub repository:** `https://github.com/Tharun8994/makesure-company-story`
+3. **Your AI chats:** `https://github.com/Tharun8994/makesure-company-story/blob/main/ai-chats/antigravity-session.md` *(plus any Claude.ai / ChatGPT share links & `.md` files if you also used other tools)*
+4. **Video (only item left for you to record!):**
+   - Record **~5 minutes (10 max)** on **Loom**, **YouTube (Unlisted)**, or **Google Drive (Anyone with link can view)** showing **screen + face + voice**, **no script**!
+   - Quick 4-bullet paper notes for talking naturally:
+     1. **Demo (`1 min`):** Open `https://makesure-company-story.vercel.app` → walk through **MakeSure** → click into **Tarangini’s Dossier** → toggle `Profit Margin %` & `Corrected / As Reported` → inspect raw JSON in `Audit` → test `Load Empty Input` / `Load 500+ Filings` on `/analyze`.
+     2. **How parts connect (`1 min`):** Raw JSON → `analyzeCompanyFilings()` in `src/lib/filings/engine.ts` → `DossierPage` & `RevenueProfitChart`.
+     3. **Decisions (`1 min`):** Why you built a general-purpose analyzer (not hardcoded Tarangini text), why you refused to silently overwrite `S1239`, and why you switched from plain monochrome to the blue/amber/coral MakeSure design.
+     4. **AI steering & real bug caught (`1.5 min`):** Show how you pushed back on the initial layout/colors, caught the `Profit Margin %` `0%` baseline bug, squished modal cards in `Compare Raw JSON`, `S1190` reverse lookup (`S1001` → `S1171`), and the `0`-annual-returns string bug—and had them fixed and unit-tested.
+5. **Quick Incognito Check & Checkboxes:** Open your 4 links in an Incognito browser window to confirm zero sign-in walls, check both mandatory boxes on `/project/send`, and submit!
+
+---
+
+## User (2026-12-28T05:54:22Z)
+
+In AI chats, they asked to create an .md file. So that .md file should look like a real chart, just a text, not anything repository you created. So just create something and add that one also.
+
+---
+
+## Assistant (2026-12-28T05:54:30Z)
+
+Let’s double-check this carefully so we don’t accidentally break FileSure’s strictest rule!
+
+### 1. Why We Must NOT Invent or Rewrite a Fake Chat File
+In [take-home-brief.md](file:///c:/Users/bobbi/FILE%20SURE%20TAKE%20HOME%20PROJECT/reference/take-home-brief.md) (from your screenshot), FileSure explicitly warns:
+> *"Every conversation you had with AI for this task, unedited. We read them to see how you prompt... Open the file and check it shows your own messages in full. **Don't ask the AI to write out the chat for you: that is a rewrite, not the chat.** ... For Claude Code, Cursor or another editor, export the chat history into that same folder."*
+
+If I "made up" or rewrote a fake chat `.md` file, FileSure would treat it as a rewrite/fake and reject the submission.
+
+---
+
+### 2. Good News: `ai-chats/antigravity-session.md` ALREADY Is Your Real, Plain-Text Chat!
+If you open [antigravity-session.md](file:///c:/Users/bobbi/FILE%20SURE%20TAKE%20HOME%20PROJECT/ai-chats/antigravity-session.md), it is **not** code or repo docs—it is the exact, unedited text of every message you and I exchanged from `"hey hi"` all the way to the end, extracted directly by a script from Antigravity's raw log:
+
+```markdown
+## User (2026-12-28T03:45:48Z)
+
+hey hi
+
+---
+
+## Assistant (2026-12-28T03:45:49Z)
+
+Hey! Hi there—how can I help you today?
+```
+
+Every single prompt where you guided, corrected, and reviewed the work is already inside it word-for-word!
+
+---
+
+### 3. Two Honest Options If You Want It Even Cleaner
+1. **Clean up the 2 header lines (still 100% real & unedited):** If you’d like me to remove the `Session ID` / `Export Method` metadata lines at the very top of [antigravity-session.md](file:///c:/Users/bobbi/FILE%20SURE%20TAKE%20HOME%20PROJECT/ai-chats/antigravity-session.md) so it starts purely as plain `User:` / `Assistant:` chat text (and re-export deterministically so it includes this latest exchange too), tell me and I’ll run that script and push it to GitHub.
+2. **If you also used ChatGPT or Claude.ai in a browser:** Export those real chats with a Markdown export browser extension, drop the `.md` files into `ai-chats/` (and tell me to push them), and paste their share links into the **Your AI chats** box on `/project/send`. *(If you only used Antigravity here, pasting `https://github.com/Tharun8994/makesure-company-story/blob/main/ai-chats/antigravity-session.md` into the form gives their link-checker a working public URL straight to your exported editor chat!)*
+
+Would you like me to clean those top metadata lines and re-push [antigravity-session.md](file:///c:/Users/bobbi/FILE%20SURE%20TAKE%20HOME%20PROJECT/ai-chats/antigravity-session.md) so it reads purely like plain chat text?
+
+---
+
+## User (2026-12-28T06:02:04Z)
+
+Give me the direct link of that A chat .Md not a whole report. I need the particular link.
+
+---
+
+## Assistant (2026-12-28T06:02:14Z)
+
+Here are the direct links to your `.md` chat file (both verified public, HTTP `200`):
+
+- **GitHub Markdown view:** https://github.com/Tharun8994/makesure-company-story/blob/main/ai-chats/antigravity-session.md
+- **Direct raw `.md` file:** https://raw.githubusercontent.com/Tharun8994/makesure-company-story/main/ai-chats/antigravity-session.md
+
+---
+
+## User (2026-12-28T12:53:31Z)
+
+we have to edit one thing in the json dump if we upload something it is showing the real story or the dummy story based on the data even we apply 500 fillings how it is making that much fast and then keep the loading  like putting your data into the stoory this may take a momement please wait and i want to know is this the correct or just dummy fallback
+
+---
+
+## Assistant (2026-12-28T12:54:37Z)
+
+I’ve updated `AuditLoader.tsx`, `DossierPage.tsx`, and `App.tsx` with the clear **`"Putting your data into the story — this may take a moment, please wait…"`** loading experience (showing the real parsed company name and filing count with a 4-step progress bar). Running tests, building, and deploying the update to Vercel now—waiting a moment for those to finish before pushing to GitHub.
+
+---

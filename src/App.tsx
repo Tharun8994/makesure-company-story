@@ -16,6 +16,7 @@ function MakeSureShell() {
   const [editorText, setEditorText] = useState<string>(DEFAULT_JSON);
   const [analysis, setAnalysis] = useState<AnalysisResult>(() => analyzeCompanyFilings(DEFAULT_JSON));
   const [isAuditing, setIsAuditing] = useState(false);
+  const [pendingMeta, setPendingMeta] = useState<{ companyName?: string; recordCount?: number }>({});
   const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -31,14 +32,23 @@ function MakeSureShell() {
   const runAnalysisWithTransition = (rawText: string) => {
     if (timerRef.current !== null) window.clearTimeout(timerRef.current);
     setEditorText(rawText);
+
+    // Run real engine synchronously on the uploaded/pasted payload so AuditLoader shows actual company & record count
+    const computed = analyzeCompanyFilings(rawText);
+    if (computed.status === 'ok') {
+      setPendingMeta({ companyName: computed.company, recordCount: computed.rawCount });
+    } else {
+      setPendingMeta({ companyName: computed.company, recordCount: undefined });
+    }
+
     setIsAuditing(true);
     navigate('/dossier');
 
     timerRef.current = window.setTimeout(() => {
-      setAnalysis(analyzeCompanyFilings(rawText));
+      setAnalysis(computed);
       setIsAuditing(false);
       timerRef.current = null;
-    }, 450);
+    }, 1250);
   };
 
   const handleResetTarangini = () => {
@@ -66,6 +76,7 @@ function MakeSureShell() {
               <DossierPage
                 analysis={analysis}
                 isAuditing={isAuditing}
+                pendingMeta={pendingMeta}
                 onBackHome={() => navigate('/')}
                 onOpenAnalyzer={() => navigate('/analyze')}
                 onResetTarangini={handleResetTarangini}

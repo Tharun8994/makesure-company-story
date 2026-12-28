@@ -15,6 +15,7 @@ import { EvidenceDialog } from '../components/EvidenceDialog';
 interface DossierPageProps {
   analysis: AnalysisResult;
   isAuditing: boolean;
+  pendingMeta?: { companyName?: string; recordCount?: number };
   onBackHome: () => void;
   onOpenAnalyzer: () => void;
   onResetTarangini: () => void;
@@ -23,6 +24,7 @@ interface DossierPageProps {
 export function DossierPage({
   analysis,
   isAuditing,
+  pendingMeta,
   onBackHome,
   onOpenAnalyzer,
   onResetTarangini,
@@ -64,7 +66,7 @@ export function DossierPage({
   }, [analysis, useCorrectedUnit]);
 
   if (isAuditing) {
-    return <AuditLoader />;
+    return <AuditLoader companyName={pendingMeta?.companyName} recordCount={pendingMeta?.recordCount} />;
   }
 
   if (analysis.status !== 'ok') {
