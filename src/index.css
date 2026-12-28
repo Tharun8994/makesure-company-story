@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'IBM Plex Serif', Georgia, 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+:root {
+  --bg-canvas: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --navy: #0f172a;
+  --royal: #1d4ed8;
+  --azure: #0284c7;
+  --amber: #d97706;
+  --crimson: #e11d48;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  background: radial-gradient(circle at 12% 0%, #eff6ff 0%, #f8fafc 38%, #fffdf7 100%);
+  background-attachment: fixed;
+  color: #0f172a;
+  overflow-x: hidden;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes topSweep {
+  0% { transform: translateX(-110%); }
+  100% { transform: translateX(320%); }
+}
+
+.animate-top-sweep {
+  animation: topSweep 0.72s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes viewEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-view-enter {
+  animation: viewEnter 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes shimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #e2e8f0 25%, #f8fafc 50%, #e2e8f0 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-top-sweep,
+  .animate-view-enter,
+  .skeleton-shimmer { animation: none !important; }
+}
+
+/* Container-query responsive ledger table (desktop sticky -> mobile stacked cards without scroll trap) */
+.ledger-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  max-block-size: min(540px, 75vh);
+  container-type: inline-size;
+}
+
+.ledger-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.ledger-table thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.ledger-table tbody th {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+}
+
+@container (width < 640px) {
+  .ledger-wrapper {
+    max-block-size: none;
+    overflow: visible;
+  }
+
+  .ledger-table,
+  .ledger-table thead,
+  .ledger-table tbody,
+  .ledger-table tr,
+  .ledger-table th,
+  .ledger-table td {
+    display: block;
+  }
+
+  .ledger-table thead {
+    display: none;
+  }
+
+  .ledger-table tr {
+    margin: 10px;
+    border: 1px solid #dbeafe;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ffffff;
+  }
+
+  .ledger-table tbody th {
+    position: static;
+    background: #eff6ff;
+    border-bottom: 1px solid #dbeafe;
+  }
+
+  .ledger-table td {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 12px;
+    text-align: right;
+    overflow-wrap: anywhere;
+  }
+
+  .ledger-table td[data-label='Details'],
+  .ledger-table td[data-label='Audit Status'] {
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .ledger-table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #475569;
+    text-align: left;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+  .ledger-wrapper {
+    max-block-size: none !important;
+    overflow: visible !important;
+  }
+  section, article {
+    break-inside: avoid;
+  }
+}
